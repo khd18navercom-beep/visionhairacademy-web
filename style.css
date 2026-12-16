@@ -128,7 +128,7 @@
 .startup-lead { margin-bottom: .4rem; }
 .startup-hero-notice { color: #b9dfe9; font-weight: 700; }
 
-.startup-emphasis { font-weight: 800; }
+body .startup-emphasis { font-weight: 300; }
 .perm-copy-note,
 .course .perm-copy-note {
   display: inline-block;
