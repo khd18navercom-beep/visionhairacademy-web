@@ -555,13 +555,61 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 #insight .story i{font:italic 1.2em Georgia,serif;color:#805725}
 #insight .archive{text-align:center;border-top:1px solid #c9beaf;padding-top:1.6rem}
 #insight .archive a{display:inline-block;border:1px solid #997246;padding:.72rem 1.75rem;font-size:.96rem}
+</style><style>
+#academy-bar,.preview-home>.hero{background:#0d1b25;color:#faf9f5}
+#academy-bar .wrap,.academy-brand,.academy-tabs,.headline-links,.academy-stats,.course-dock{display:flex;align-items:center;justify-content:space-between}
+#academy-bar .wrap{min-height:65px;position:relative}
+.academy-brand{letter-spacing:.21em;font-size:clamp(.76rem,3.6vw,1rem);text-decoration:none;color:#eccd99}
+#academy-bar summary{list-style:none;cursor:pointer;padding:12px 2px 12px 12px}
+#academy-bar summary::-webkit-details-marker{display:none}
+#academy-bar summary:before{content:"";display:block;width:24px;height:9px;border-block:2px solid}
+#academy-bar nav{position:absolute;right:0;top:100%;background:#142836;z-index:20;width:16rem;padding:10px 20px}
+#academy-bar nav a{display:block;padding:12px;color:white;text-decoration:none;border-bottom:1px solid #ffffff33}
+.preview-home>.hero .hero-inner{padding-block:clamp(1rem,3.2vw,3rem) 3rem}
+#academy-intro h1{font-size:min(11cqw,4.1rem);line-height:1.23;letter-spacing:-.05em;font-weight:650;color:#fff}
+#academy-intro .sub{font-size:min(4.42cqw,1.25rem);margin:.85rem 0;color:#d3d7da}
+.academy-stats{border-block:1px solid #c9c5bc70;padding:1.2rem 0;margin:1.5rem 0;text-align:center}
+.academy-stats>div{width:50%;font-size:min(4.1cqw,1.1rem)}
+.academy-stats>div+div{border-left:1px solid #c9c5bc70}
+.academy-stats b{display:block;color:#edcf96;font:400 min(6.3cqw,1.8rem)/1.2 Georgia,serif;margin-bottom:6px}
+.academy-stats em{font:normal min(11.6cqw,3.8rem)/1 Georgia,serif}
+#academy-intro .academic{font-size:min(4.78cqw,1.32rem);line-height:1.7}
+.academic span{color:#edcf96}
+#academy-intro .visit{color:#d7dcdf;font-size:min(4cqw,1rem);margin:1.1rem 0}
+.headline-links{gap:.65rem}
+.headline-links a,.course-dock a{flex:1;text-align:center;text-decoration:none;color:#f9f7f0;font-size:clamp(.85rem,4vw,1.08rem);font-weight:550;padding:.85rem 0;border:1px solid #bbc2c5;border-radius:3px}
+.headline-links a:first-child,.course-dock a:last-child{background:#ebce98;color:#0c1b28;border-color:#ebce98}
+#academy-intro .actions{margin:.6rem 0 0}
+#courses{background:#fcfaf6;color:#101f2c}
+#course-list{padding-block:2.4rem}
+#course-list h2{font-size:clamp(1.8rem,7vw,2.9rem);margin:0}
+.academy-tabs{margin:1.2rem 0;border-bottom:1px solid #cdc7bd;max-width:600px}
+#course-list button{border:0;background:transparent;color:inherit;font:inherit;font-size:clamp(.85rem,3.9vw,1.04rem);padding:.72rem .2rem;cursor:pointer}
+#course-list button[aria-pressed=true]{border-bottom:2px solid;font-weight:650}
+#course-list [hidden]{display:none}
+.va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 4%}
+.va-tile{display:block;text-decoration:none;color:inherit;word-break:keep-all}
+.va-photo{display:block;aspect-ratio:1.02;width:100%;object-fit:cover;background:#e3e3e2 center/cover}
+.va-photo.cut{background-image:url(assets/2027-01-edition/cut-examples.webp);background-size:227.3% 426%}
+.va-tile h3{font-size:clamp(.99rem,4.3vw,1.32rem);font-weight:550;line-height:1.4;margin:.65rem 0 .45rem;padding-bottom:.48rem;display:flex;justify-content:space-between;gap:.3rem;border-bottom:1px solid #cec9c1}
+.va-tile h3:after{content:"↗";font-weight:400}
+.va-tile:hover h3{text-decoration:underline}
+.va-tile small{font-size:clamp(.8rem,3.65vw,1rem);line-height:1.6;color:#485059}
+#course-list .example-credit{font-size:.76rem;color:#67635e;margin-top:1rem}
+#course-list #show-courses{width:100%;border:1px solid #25333d;margin-top:1.3rem}
+.course-dock{position:static;bottom:0;z-index:4;background:#102231}
+.course-dock a{border:0;border-radius:0;padding-bottom:calc(.85rem + env(safe-area-inset-bottom))}
+@media(min-width:820px){.va-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2%}.course-dock{position:static}}
+@media(max-width:819px){.preview-home>.hero .hero-inner{grid-template-columns:1fr;gap:1rem;padding-bottom:0}.preview-home>.hero .home-reel{max-width:none;width:100vw;margin-inline:calc(50% - 50vw)}.preview-home>.hero .home-reel figcaption{margin:0;padding:1rem;text-align:center}}
 </style></head><body id="top">
-<header class="wrap top preview-top"><a class="va-brand" href="#top" aria-label="비전헤어아카데미 첫 화면"><img width="1104" height="961" alt="VA ACADEMY" src="assets/2027-01-edition/a46ecac39a97d45b0a6b8eac.png"></a></header>
-<main><div class="preview-home"><section class="hero"><div class="wrap hero-inner"><div><p class="kicker">VISION HAIR ACADEMY</p><h1 class="hero-headline"><span>30년 현장 실전 디자이너 및 원장 5000명 이상 배출</span><span>커트 기본기부터 미용실 창업까지</span></h1>
-<p class="hero-credential hero-credential-tsu"><span>비전헤어아카데미 커트교육 ·<br class="tsu-br"> 대구과학대 정규 커트 과목 채택</span></p>
-<p class="hero-credential-support">200곳+ 살롱 위탁·입점 교육 · 대구과학대 헤어디자인과 교수</p>
-<p class="lead">대구 중구 비전헤어아카데미 · 무료 상담 및 무료 참관수업 가능</p>
-<div class="actions hero-cta"><a class="button hero-consult-main" href="#consult">무료 참관 · 수강 상담</a><a class="button outline hero-courses-secondary" href="#courses">전체 교육과정 보기</a></div>
+<header id="academy-bar"><div class="wrap"><a class="academy-brand" href="#top">VISION HAIR ACADEMY</a><details><summary aria-label="메뉴"></summary><nav aria-label="주요 메뉴"><a href="#courses">전체 교육과정</a><a href="#about">아카데미 소개</a><a href="#consult">무료 참관 · 상담</a><a href="#insight">비전헤어 인사이트</a></nav></details></div></header>
+<main><div class="preview-home"><section class="hero"><div class="wrap hero-inner"><div id="academy-intro">
+<h1>커트 기본기부터<br>미용실 창업까지</h1>
+<p class="sub">30년 현장 경험을 담은 실전 중심 헤어 교육</p>
+<div class="academy-stats"><div><b><em>5,000</em>명<sup>+</sup></b>디자이너·원장 배출</div><div><b><em>200</em>곳<sup>+</sup></b>살롱 위탁·입점 교육</div></div>
+<p class="academic"><span>대구과학대 정규 커트 과목 채택</span><br>대구과학대 헤어디자인과 교수 직접 지도</p>
+<p class="visit">대구 중구 · 무료 상담 및 무료 참관수업 가능</p>
+<div class="headline-links"><a href="#consult">무료 참관 신청</a><a href="#courses">교육과정 보기</a></div>
 <div class="actions" aria-label="교육과정 링크">
 <button class="copy-number" type="button" id="share-link" hidden disabled>링크 공유</button>
 <button class="copy-number" type="button" id="copy-link" hidden disabled>링크 복사</button></div>
@@ -570,7 +618,39 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 <img src="assets/2027-01-edition/hero-user5-plus-perm2-poster.jpg" width="720" height="1280" alt="비전 커트 수업 현장">
 <video muted playsinline loop preload="none" aria-hidden="true" data-src="assets/2027-01-edition/hero-user5-plus-perm2.mp4"></video>
 <button type="button" data-reel-toggle data-reel-paused aria-label="영상 재생" hidden></button></div><figcaption>비전헤어아카데미 수업 현장</figcaption></figure></div></section>
-<div id="courses"><div class="wrap" style="padding-top:1.5rem"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div><section class="wrap section"><h2>전체 교육과정</h2><div class="courses"><a class="course" href="#va-course-basic-cut"><div class="course-title"><h3>뉴 베이직 커트</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>어떤 스타일을 잘라도 흔들리지 않는 기준을 세우다</p><span>주 1회 · 총 6회 · 60만 원 · 2개월 분납 가능</span></a><a class="course" href="#va-course-salon-cut"><div class="course-title"><h3>살롱컷</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>젊은 고객부터 중장년 고객까지, 살롱에서 자주 쓰는 커트와 스타일링을 배웁니다.</p><span>주 1회 · 총 6주 · 60만 원 · 2개월 분납 가능</span></a><a class="course" href="#va-course-mens-cut"><div class="course-title"><h3>맨즈컷</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>한 가지 기본에서, 수많은 맨즈 스타일이 시작된다.</p><span>주 1회 · 총 6주 · 60만 원 · 2개월 분납 가능</span></a><a class="course" href="#va-course-trend-cut"><div class="course-title"><h3>트렌드컷</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>레퍼런스 사진을 읽고 커트, 질감, 스타일링까지 연결합니다.</p><span>주 1회 · 총 5주 · 60만 원 · 2개월 분납 가능</span></a><a class="course" href="#va-course-salon-startup"><div class="course-title"><h3>주부·초보 미용실 창업반</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p><strong class="startup-emphasis">자격증 없이도 2년이면 창업 · 자격증이 있으면 4~6개월</strong></p><div class="startup-course-meta"><span>4~6개월 · 450만 원</span><span class="startup-notice">무자격 2년 · 기초 150만 + 본과정 450만 원</span></div></a><a class="course" href="#va-course-all-in-one"><div class="course-title"><h3>비전 올인원 면허·디자이너반</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>시험 없이 종합미용사 면허 + 속성 디자이너 완성</p><span>입학부터 살롱 실전 디자이너까지 한 번에 연결 · 상세 상담 시 맞춤 안내</span></a><a class="course" href="#va-course-designer-master"><div class="course-title"><h3>속성 디자이너 4개월 마스터과정</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>스탭 생활, 언제까지 하실 건가요?</p><span>4개월 · 390만 원</span></a><a class="course" href="#va-course-heat-perm"><div class="course-title"><h3>비전 리핏 히팅펌</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>머리를 자르지 않고, 같은 모발에 여러 번 반복 열펌이 가능하다고? <span class="perm-copy-note">세상에서 가장 쉬운 열펌교육</span></p><span>수시 개강 · 8주 · 190만 원</span></a><a class="course" href="#va-course-cut-master"><div class="course-title"><h3>속성 커트 마스터반</h3><span class="course-click" aria-hidden="true">CLICK</span></div><p>커트 기본기부터 살롱에서 바로 쓰는 응용 커트, 완성도를 높이는 스타일링까지 집중적으로 배웁니다.</p><span>3개월 · 290만 원</span></a></div></section>
+<div id="courses"><div class="wrap" style="padding-top:1.5rem"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div><section class="wrap section" id="course-list"><h2>전체 교육과정</h2>
+<div class="academy-tabs" role="group" aria-label="교육과정 분류" hidden><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">커트교육</button><button type="button" aria-pressed="false">디자이너</button><button type="button" aria-pressed="false">창업</button><button type="button" aria-pressed="false">펌교육</button></div>
+<div class="va-grid" id="va-grid"><a class="va-tile" href="#va-course-basic-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 26.35%"></span><h3>뉴 베이직 커트</h3><small>총 6회 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-salon-cut" data-kind="1"><span class="va-photo cut" style="background-position:92.1% 26.35%"></span><h3>살롱컷</h3><small>총 6주 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-mens-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 69.45%"></span><h3>맨즈컷</h3><small>총 6주 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-trend-cut" data-kind="1"><span class="va-photo cut" style="background-position:92.1% 69.45%"></span><h3>트렌드컷</h3><small>총 5주 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-salon-startup" data-kind="3"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/17b2d41b74b5bbeee66cca78.jpg"><h3>주부·초보 미용실 창업반</h3><small>자격증 보유 시 4~6개월 · 450만 원<br>미보유 시 2년 · 기초 150만 원 + 본과정 450만 원</small></a>
+<a class="va-tile" href="#va-course-all-in-one" data-kind="2"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/clip-01-wonjang-cutting-live-poster.jpg"><h3>비전 올인원 면허·디자이너반</h3><small>면허부터 실무까지 · 개별 상담</small></a>
+<a class="va-tile" href="#va-course-designer-master" data-kind="2"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/dbbd221b3db4c4c0b4e3a025.jpg"><h3>속성 디자이너 4개월 마스터과정</h3><small>4개월 · 390만 원</small></a>
+<a class="va-tile" href="#va-course-heat-perm" data-kind="4"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/84bb1a1d3945e6f9a1a3e2b3.jpg"><h3>비전 리핏 히팅펌</h3><small>8주 · 190만 원</small></a>
+<a class="va-tile" href="#va-course-cut-master" data-kind="1"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/director-cut-demonstration.jpg"><h3>속성 커트 마스터반</h3><small>3개월 · 290만 원</small></a></div>
+<p class="example-credit">커트 스타일 4종은 아카데미 작품을 바탕으로 AI로 재구성한 예시입니다.</p>
+<button type="button" id="show-courses" aria-controls="va-grid" hidden>교육과정 더 보기 ＋</button></section><div class="course-dock"><a href="https://pf.kakao.com/_xaIxaiX">카카오톡 상담</a><a href="#consult">무료 참관 신청</a></div>
+<script>
+(()=>{
+const menu=document.querySelector('#academy-bar details');
+document.addEventListener('click',e=>{if(!e.target.closest('#academy-bar summary'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+const tabs=document.querySelector('.academy-tabs'), tiles=document.querySelectorAll('.va-tile'), more=document.getElementById('show-courses');
+tabs.hidden=false;
+function show(n,expanded){
+ [...tabs.children].forEach((t,i)=>t.setAttribute('aria-pressed',String(n===i)));
+ tiles.forEach((t,i)=>t.hidden=n?Number(t.dataset.kind)!==n:(!expanded&&i>=4));
+ document.querySelector('.example-credit').hidden=n>1;
+ more.hidden=n!==0;
+ more.setAttribute('aria-expanded',String(expanded));
+ more.textContent=expanded?'교육과정 접기 −':'교육과정 더 보기 ＋';
+}
+[...tabs.children].forEach((t,i)=>t.onclick=()=>show(i,false));
+more.onclick=()=>{const expand=more.getAttribute('aria-expanded')!=='true';show(0,expand);if(!expand)tabs.scrollIntoView({block:'start'})};
+show(0,false);
+})();
+</script>
 <section class="section tint"><div class="wrap comparison"><h2>과정을 고르기 어렵다면</h2><p>커트 기본기를 다지고 싶다면 <strong>뉴 베이직 커트</strong>부터 보세요. 자주 만나는 고객 스타일을 넓히고 싶다면 <strong>살롱컷·맨즈컷·트렌드컷</strong>을 살펴보세요.</p><p>커트와 스타일링을 한 과정에서 집중적으로 배우려면 <strong>속성 커트 마스터반</strong>, 커트·펌·컬러를 함께 연습하려면 <strong>속성 디자이너 4개월 마스터과정</strong>을 살펴보세요. 시술과 운영을 함께 준비하려면 <strong>주부·초보 미용실 창업반</strong>, 손상모 시술을 집중적으로 익히려면 <strong>비전 리핏 히팅펌</strong>이 있습니다. 면허부터 살롱 디자이너까지 한 번에 준비하려면 비전 올인원 면허·디자이너반을 살펴보세요.</p></div></section><div class="wrap section"><a class="button" href="#consult">수강 상담 <small class="contact-click" aria-hidden="true">클릭</small></a></div><div class="wrap va-course-nav"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div></div><section id="about" class="wrap section academy-about" aria-labelledby="about-title">
 <a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a>
 <h2 id="about-title">비전헤어아카데미 소개</h2>
