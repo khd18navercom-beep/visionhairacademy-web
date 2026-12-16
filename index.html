@@ -603,6 +603,23 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 .course-dock a{border:0;border-radius:0;padding-bottom:calc(.85rem + env(safe-area-inset-bottom))}
 @media(min-width:820px){.va-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2%}.course-dock{position:static}}
 @media(max-width:819px){.preview-home>.hero .hero-inner{grid-template-columns:1fr;gap:1rem;padding-bottom:0}.preview-home>.hero .home-reel{max-width:none;width:100vw;margin-inline:calc(50% - 50vw)}.preview-home>.hero .home-reel figcaption{margin:0;padding:1rem;text-align:center}}
+</style><style>
+#signature{border-top:1px solid #ccc3b7;padding:clamp(2rem,4vw,3rem) 0 2.6rem;scroll-margin-top:1rem}
+#signature .sig-label{font:400 clamp(.78rem,2vw,1rem) Georgia,serif;letter-spacing:.2em;color:#7c582c;margin:0 0 .5rem}
+#signature h2{font-size:clamp(1.55rem,6.6vw,2.35rem);font-weight:600;margin:0 0 1.4rem}
+.sig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.55rem,3vw,1.6rem)}
+.sig-pair a{display:flex;flex-direction:column;color:#102231;background:#f6f1e8;box-shadow:inset 0 0 0 1px #dbd1c2;text-decoration:none}
+.sig-pair a+a{background:#0d1b25;color:#fff;box-shadow:none}
+.sig-pair img{display:block;width:100%;aspect-ratio:1.08;object-fit:cover;object-position:center 38%}
+.sig-copy{display:flex;flex-direction:column;flex:1;padding:clamp(.65rem,3.1vw,1.8rem);word-break:keep-all}
+.sig-copy i{font:italic clamp(1.25rem,5vw,2rem) Georgia,serif;color:#895f2c}
+#signature h3{font-size:clamp(.98rem,4.65vw,1.7rem);line-height:1.38;margin:.5rem 0;font-weight:600;letter-spacing:-.045em}
+.sig-copy p,.sig-copy span{font-size:clamp(.82rem,3.7vw,1.06rem);line-height:1.6}
+.sig-copy p{margin:0 0 1.1rem}
+.sig-copy span{margin-top:auto;border-top:1px solid #897d6d;padding-top:.65rem;font-weight:500}
+.sig-pair a+a :is(i,span){color:#ebce98}
+.sig-pair a:hover span{text-decoration:underline}
+@media(min-width:720px){.sig-pair img{aspect-ratio:1.65}}
 </style></head><body id="top">
 <header id="academy-bar"><div class="wrap"><a class="academy-brand" href="#top">VISION HAIR ACADEMY</a><details><summary aria-label="메뉴"></summary><nav aria-label="주요 메뉴"><a href="#courses">전체 교육과정</a><a href="#about">아카데미 소개</a><a href="#consult">무료 참관 · 상담</a><a href="#insight">비전헤어 인사이트</a></nav></details></div></header>
 <main><div class="preview-home"><section class="hero"><div class="wrap hero-inner"><div id="academy-intro">
@@ -632,7 +649,14 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 <a class="va-tile" href="#va-course-heat-perm" data-kind="4"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/84bb1a1d3945e6f9a1a3e2b3.jpg"><h3>비전 리핏 히팅펌</h3><small>8주 · 190만 원</small></a>
 <a class="va-tile" href="#va-course-cut-master" data-kind="1"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/director-cut-demonstration.jpg"><h3>속성 커트 마스터반</h3><small>3개월 · 290만 원</small></a></div>
 <p class="example-credit">커트 스타일 4종은 아카데미 작품을 바탕으로 AI로 재구성한 예시입니다.</p>
-<button type="button" id="show-courses" aria-controls="va-grid" hidden>교육과정 더 보기 ＋</button></section><div class="course-dock"><a href="https://pf.kakao.com/_xaIxaiX">카카오톡 상담</a><a href="#consult">무료 참관 신청</a></div>
+<button type="button" id="show-courses" aria-controls="va-grid" hidden>교육과정 더 보기 ＋</button></section><section class="wrap" id="signature" aria-labelledby="signature-title">
+<p class="sig-label" lang="en">VISION SIGNATURE</p>
+<h2 id="signature-title">비전 대표 교육과정</h2>
+<div class="sig-pair">
+<a href="#va-course-all-in-one"><img src="assets/2027-01-edition/director-cut-demonstration.jpg" loading="lazy" alt=""><div class="sig-copy"><i aria-hidden="true">01</i><h3>비전 올인원<br>면허·디자이너반</h3><p>면허 취득부터<br>실전 디자이너까지</p><span>과정 알아보기　→</span></div></a>
+<a href="#va-course-salon-startup"><img src="assets/2027-01-edition/17b2d41b74b5bbeee66cca78.jpg" loading="lazy" alt=""><div class="sig-copy"><i aria-hidden="true">02</i><h3>미용실<br>실전 창업반</h3><p>커트와 시술부터<br>매장 운영까지</p><span>과정 알아보기　→</span></div></a>
+</div></section>
+<div class="course-dock"><a href="https://pf.kakao.com/_xaIxaiX">카카오톡 상담</a><a href="#consult">무료 참관 신청</a></div>
 <script>
 (()=>{
 const menu=document.querySelector('#academy-bar details');
@@ -1213,7 +1237,7 @@ document.addEventListener('click', event => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const target = document.getElementById(link.hash.slice(1));
   if (target?.classList.contains('va-course-view')) {
-    const back = link.closest('#courses') ? '#courses' : '#startup-reason';
+    const back = link.closest('#signature') ? '#signature' : link.closest('#courses') ? '#courses' : '#startup-reason';
     target.querySelectorAll('.va-detail-back').forEach(button => { button.href = back; });
   }
   if (target?.id === 'courses' && !link.classList.contains('va-detail-back')) {
