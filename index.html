@@ -616,7 +616,8 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
  clip-path:inset(95.35% 0 0)
 }
 .va-tile h3{font-size:clamp(.99rem,4.3vw,1.32rem);font-weight:550;line-height:1.4;margin:.65rem 0 .45rem;padding-bottom:.48rem;display:flex;justify-content:space-between;gap:.3rem;border-bottom:1px solid #cec9c1}
-.va-tile h3:after{content:"↗";font-weight:400}
+.va-tile h3{overflow-wrap:anywhere}
+.va-tile h3::after{content:"CLICK ↗";flex:none;align-self:center;white-space:nowrap;color:#4c6277;font:600 clamp(.6875rem,2.9vw,.8125rem)/1.4 Arial,sans-serif;letter-spacing:.02em}
 .va-tile:hover h3{text-decoration:underline}
 .va-tile small{font-size:clamp(.8rem,3.65vw,1rem);line-height:1.6;color:#485059}
 
