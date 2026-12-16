@@ -623,6 +623,45 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 .sig-pair a+a :is(i,span){color:#ebce98}
 .sig-pair a:hover span{text-decoration:underline}
 @media(min-width:720px){.sig-pair img{aspect-ratio:1.65}}
+</style><style>
+#consult{background:#0d1b25;color:#fafafa;padding:clamp(2rem,5vw,4rem) 0 1.6rem}
+.va-consult,.monthly-news>.wrap{max-width:780px;container-type:inline-size}
+.va-brow{font:500 clamp(.73rem,3.25cqw,1rem)/1.4 Georgia,serif;letter-spacing:.16em;color:#edce99}
+.consult-intro{display:grid;grid-template-columns:62% 35%;justify-content:space-between;align-items:center;margin-bottom:1.3rem}
+.consult-intro img{width:100%;height:auto;max-height:310px;object-fit:cover;object-position:50% 19%;border-radius:3px}
+#consult h2,.monthly-news h2{font-size:clamp(1.25rem,6.5cqw,2.6rem);font-weight:550;line-height:1.35;margin:.52em 0;letter-spacing:-.045em}
+.consult-intro p:last-child{color:#d9dfe2;font-size:min(4.1cqw,1.18rem);line-height:1.68}
+#consult a{display:flex;align-items:center;text-decoration:none;gap:min(2cqw,1rem);color:inherit}
+#consult a:hover{text-decoration:underline;text-underline-offset:.25em}
+#consult .va-chat{background:#ebce98;color:#0c1b28;font-size:clamp(1rem,4.5cqw,1.25rem);padding:.8rem 5%;border-radius:4px;font-weight:600}
+.va-chat span{margin-left:auto;font-size:1.35em;line-height:1}
+.va-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;margin:1rem 0}
+.va-phones a{border:1px solid #cfdbdf;justify-content:center;border-radius:4px;line-height:1.45;font-weight:550;padding:.78rem 0;font-size:min(4.25cqw,1.1rem)}
+.va-phones small{display:block;font-size:min(3.78cqw,1rem);font-weight:400}
+.va-phones svg{width:min(6cqw,26px)}
+.va-social,#consult .actions{display:flex;align-items:center;justify-content:center;gap:0;margin:0}
+.va-social a{font-size:min(4cqw,1rem);padding:.55rem 4%}
+.va-social a+a:before{content:'';height:1rem;border-left:1px solid #aeb8bd;transform:translateX(-4cqw)}
+.va-social b{border:2px solid;border-radius:5px;font-size:.78rem;line-height:1.3;width:1.28rem;text-align:center}
+#consult .copy-number{color:#becbd2;font-size:.8rem;background:none;border:0;padding:.5rem .75rem}
+#consult .copy-feedback{text-align:center;color:#edce99}
+#consult .copy-feedback:empty{display:none}
+.monthly-news{background:#fcf9f3;color:#102231;padding:clamp(2.2rem,5vw,4rem) 0 0}
+.monthly-news .va-brow{color:#795230;letter-spacing:.13em}
+.monthly-news img{display:block;width:100%;height:auto;aspect-ratio:2.32;object-fit:cover;object-position:50% 55%;margin:1rem 0}
+#december-news{font-size:min(5.08cqw,1.85rem);line-height:1.45;font-weight:550;letter-spacing:-.04em;margin-bottom:.55rem}
+.monthly-news p:not(.va-brow){font-size:clamp(.92rem,4cqw,1.1rem);line-height:1.8;word-break:keep-all}
+.monthly-news summary{display:flex;align-items:center;cursor:pointer;list-style:none;min-height:48px;font-weight:500}
+.monthly-news summary::-webkit-details-marker{display:none}
+.va-news-detail{margin:.45rem 0 1.1rem}
+.va-news-body p{margin:.8rem 0}
+#va-dates{border-block:1px solid #ac9477;padding:.35rem 0}
+#va-dates summary{justify-content:space-between;font-size:min(3.95cqw,1.08rem)}
+#va-dates summary span+span:after{content:" ＋"}
+#va-dates[open] summary span+span:after{content:" −"}
+.va-calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.2rem;margin:1rem 0}
+.va-calendar .class-schedule{margin:0}
+#va-dates a{display:inline-block;padding:.75rem 0}
 </style></head><body id="top">
 <header id="academy-bar"><div class="wrap"><a class="academy-brand" href="#top">VISION HAIR ACADEMY</a><details><summary aria-label="메뉴"></summary><nav aria-label="주요 메뉴"><a href="#courses">전체 교육과정</a><a href="#about">아카데미 소개</a><a href="#consult">무료 참관 · 상담</a><a href="#insight">비전헤어 인사이트</a></nav></details></div></header>
 <main><div class="preview-home"><section class="hero"><div class="wrap hero-inner"><div id="academy-intro">
@@ -712,12 +751,16 @@ show(0,false);
 </div></details>
 <div class="actions"><a class="button outline" href="#va-course-salon-startup">주부·초보 미용실 창업반 자세히 보기 <small class="contact-click" aria-hidden="true">클릭</small></a><a class="button course-overview-button outline" href="#courses">전체 교육과정 자세히 보기 <small class="contact-click" aria-hidden="true">클릭</small></a></div>
 </div></section>
-<div class="va-course-nav"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div></section><section class="section contact" id="consult"><div class="wrap home-consult"><img class="home-director" src="assets/2027-01-edition/e1a5ac2a1230ccd074690771.webp" width="1024" height="1536" loading="lazy" alt="강희대 비전헤어아카데미 대표원장">
-<p class="kicker">수강 상담</p><h2>제 경력에 맞는 과정 상담하기</h2>
-<p>수강에 대해 궁금한 점을 편하게 말씀해 주세요. 수업 방식과 개강 일정을 안내해 드립니다.</p>
-<div class="actions contact-actions"><a class="button" href="tel:0532448147">전화 상담 <span id="call-number">053-244-8147</span><small class="contact-click" aria-hidden="true">클릭</small></a><a class="button outline" href="sms:+821047848147">문자 문의 010-4784-8147<small class="contact-click" aria-hidden="true">클릭</small></a></div>
+<div class="va-course-nav"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div></section><section id="consult" aria-labelledby="consult-heading"><div class="wrap va-consult">
+<div class="consult-intro"><div><p class="va-brow">CONSULTATION</p>
+<h2 id="consult-heading">나에게 맞는 교육,<br>함께 찾아드립니다.</h2>
+<p>현재 경력과 목표에 맞는<br>교육과정을 안내해 드립니다.</p></div>
+<img src="assets/2027-01-edition/e1a5ac2a1230ccd074690771.webp" width="1024" height="1536" loading="lazy" alt="강희대 비전헤어아카데미 대표원장"></div>
+<a class="va-chat" href="https://pf.kakao.com/_xaIxaiX" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V21L9 18H18Q22 18 22 14V7Q22 3 18 3H6Q2 3 2 7V14Q2 17 4 18ZM7 10H8M11 10H12M15 10H16"/></svg>카카오톡 1:1 상담 <span aria-hidden="true">→</span></a>
+<div class="va-phones"><a href="tel:0532448147"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L2 6Q3 18 18 22L22 18L16 13L13 16Q9 14 8 11L11 8Z"/></svg><span>전화 상담<small id="call-number">053-244-8147</small></span></a><a href="sms:+821047848147"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V21L9 18H18Q22 18 22 14V7Q22 3 18 3H6Q2 3 2 7V14Q2 17 4 18ZM7 10H8M11 10H12M15 10H16"/></svg><span>문자 상담<small>010-4784-8147</small></span></a></div>
+<div class="va-social"><a href="https://blog.naver.com/khd18"><b aria-hidden="true">N</b> 네이버 블로그</a><a href="https://www.instagram.com/vision_hair_academy/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 2H17Q22 2 22 7V17Q22 22 17 22H7Q2 22 2 17V7Q2 2 7 2ZM16.5 12A4.5 4.5 0 1 1 7.5 12A4.5 4.5 0 1 1 16.5 12M17 6H19"/></svg> 인스타그램</a></div>
 <div class="actions" aria-label="전화번호 전달"><button class="copy-number" type="button" id="share-number" hidden>전화번호 공유</button><button class="copy-number" type="button" id="copy-number" hidden>전화번호 복사</button></div><p id="number-feedback" class="copy-feedback" role="status"></p>
-<div class="actions contact-actions" role="group" aria-label="비전헤어아카데미 소식"><a class="button outline" href="https://blog.naver.com/khd18"><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#03C75A"/><path fill="#fff" d="M5.8 5.5h4l4.4 6.7V5.5h4v13h-4l-4.4-6.7v6.7h-4z"/></svg>네이버 블로그<small class="contact-click" aria-hidden="true">클릭</small></a><a class="button outline" href="https://www.instagram.com/vision_hair_academy/"><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.8" r="1.2" fill="currentColor"/></svg>인스타그램<small class="contact-click" aria-hidden="true">클릭</small></a><a class="button" href="https://pf.kakao.com/_xaIxaiX" target="_blank" rel="noopener"><svg class="service-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#FEE500"/><path d="M12 4.5c-5.1 0-9.2 3-9.2 6.7 0 2.4 1.7 4.6 4.2 5.8l-.8 3.2c-.1.4.2.6.5.4l3.7-2.5c.5.1 1.1.1 1.6.1 5.1 0 9.2-3 9.2-6.9S17.1 4.5 12 4.5z" fill="#191919"/></svg>카카오톡 1:1 상담<small class="contact-click" aria-hidden="true">클릭</small></a></div>
+
 <script>const pageLink = document.querySelector('link[rel="canonical"]').href;
 const phoneNumber = document.querySelector("#call-number").textContent;
 const addressField = document.querySelector("#share-address");
@@ -769,20 +812,32 @@ enableButton("copy-link", copyLink);
 enableButton("share-number", () => share({text: "비전헤어아카데미 " + phoneNumber}, copyNumber));
 enableButton("copy-number", copyNumber);
 </script>
-<address>대구 비전헤어아카데미</address></div></section><section class="hero monthly-news" aria-labelledby="monthly-news-title"><div class="wrap hero-inner hero-inner-text"><div><h2 class="news-title" id="monthly-news-title">이달의 비전 소식</h2>
-<p class="news-month"><time datetime="2026-12">2026년 12월</time></p>
-<h2 class="news-headline" id="december-news">“모발이 많이 상했는데,<br><span class="news-headline-accent">끝을 안 자르고도 펌을 할 수 있을까요?”</span></h2>
-<p class="lead">살롱에서 한 번쯤 받아보셨을 질문이죠. 비전 리핏 히팅펌 수업에서는 실제 모델 시술에 앞서 가발로 먼저 연습합니다. 길이를 자르지 않고 열펌을 반복하면 모발과 컬이 어떻게 달라지는지 직접 살펴봅니다.</p>
+</div></section>
+<section class="monthly-news" aria-labelledby="monthly-news-title"><div class="wrap">
+<p class="va-brow">VISION NEWS　/　<time datetime="2026-12">DECEMBER 2026</time></p>
+<h2 id="monthly-news-title">이달의 비전 소식</h2>
+<img src="assets/2027-01-edition/84bb1a1d3945e6f9a1a3e2b3.jpg" width="1000" height="700" alt="가발에 열펌 롯드를 말아 실습하는 모습" loading="lazy" decoding="async">
+<h3 id="december-news">“모발이 많이 상했는데,<br>끝을 자르지 않고도 펌을 할 수 있을까요?”</h3>
+<p>비전 리핏 히팅펌의 실습 현장을 소개합니다.</p>
 <details class="va-news-detail">
 <summary><span class="va-news-open">자세히 보기 →</span><span class="va-news-close">본문 접기 ↑</span></summary>
 <div class="va-news-body">
-<figure><img src="assets/2027-01-edition/84bb1a1d3945e6f9a1a3e2b3.jpg" width="1000" height="700" alt="가발에 열펌 롯드를 말아 실습하는 모습" loading="lazy" decoding="async"><figcaption>비전 리핏 히팅펌 실습</figcaption></figure>
-<p class="lead">살롱에서 이런 질문을 받으면 어디부터 살펴보시나요? 같은 머리라도 뿌리와 끝의 상태는 다르고, 이전에 받은 펌이나 염색에 따라 가능한 시술도 달라집니다.</p>
-<p class="lead">요즘 비전에서는 커트와 열펌 교육을 진행하고 있습니다. <strong>비전 리핏 히팅펌 수업에서는 실제 모델에게 시술하기 전에 가발로 먼저 연습합니다.</strong> 이번에는 길이를 자르지 않은 같은 가발에 열펌을 아홉 번 해보며, 시술을 거듭할 때 모발과 컬이 어떻게 달라지는지 살펴봤습니다.</p>
-<p class="lead"><strong>이 연습은 실제 고객의 모발을 보고 어디까지 시술할 수 있는지 판단하기 위한 준비입니다.</strong> 고객이 길이를 유지하고 싶어 할 때, 지금 모발 상태에서 어떤 컬이 가능한지, 어느 부분은 시술을 피해야 하는지 설명할 수 있도록 연습합니다.</p>
+
+<p >살롱에서 이런 질문을 받으면 어디부터 살펴보시나요? 같은 머리라도 뿌리와 끝의 상태는 다르고, 이전에 받은 펌이나 염색에 따라 가능한 시술도 달라집니다.</p>
+<p >요즘 비전에서는 커트와 열펌 교육을 진행하고 있습니다. <strong>비전 리핏 히팅펌 수업에서는 실제 모델에게 시술하기 전에 가발로 먼저 연습합니다.</strong> 이번에는 길이를 자르지 않은 같은 가발에 열펌을 아홉 번 해보며, 시술을 거듭할 때 모발과 컬이 어떻게 달라지는지 살펴봤습니다.</p>
+<p ><strong>이 연습은 실제 고객의 모발을 보고 어디까지 시술할 수 있는지 판단하기 위한 준비입니다.</strong> 고객이 길이를 유지하고 싶어 할 때, 지금 모발 상태에서 어떤 컬이 가능한지, 어느 부분은 시술을 피해야 하는지 설명할 수 있도록 연습합니다.</p>
 </div></details>
-<p class="home-dates">2026년 12월~2027년 3월 교육 일정</p>
-</div></div></section>
+
+<details id="va-dates"><summary><span>2026.12 — 2027.03</span><span>교육 일정 확인하기</span></summary>
+<div class="va-calendar"></div><a href="#consult">그 외 과정 개강일 문의하기 →</a></details>
+</div></section>
+<script>
+for(const schedule of document.querySelectorAll('.va-course-view .class-schedule')){
+ const copy=schedule.cloneNode(true);
+ copy.querySelector('h3').textContent=schedule.closest('main').querySelector('h1').textContent;
+ document.querySelector('.va-calendar').append(copy);
+}
+</script>
 <section class="section industry-section" aria-labelledby="salon-field"><div class="wrap home-startup salon-field">
 <h2 id="salon-field">이달의 미용계 동향</h2>
 <section id="insight" aria-labelledby="vhi-heading"><header><p class="issue-date" lang="en">JANUARY 2027　/　VOL. 01</p><h3 id="vhi-heading" lang="en">VISION HAIR INSIGHT</h3><p>미용의 오늘을 읽고, 내일을 준비하다.</p>
