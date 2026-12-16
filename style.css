@@ -210,3 +210,28 @@ main[data-lesson] .va-course-nav{padding-block:.5rem}
 main[data-lesson] .va-course-nav a{background:none;border:0;padding:0;color:#203549;font-size:.95rem}
 }
 main[data-lesson] .hero .lead{text-wrap:balance}
+
+/* Widen course imagery independently of the reading column. */
+main[data-lesson] {font-size:1.0625rem}
+main[data-lesson] .section.wrap p,
+main[data-lesson] .course-detail p,
+main[data-lesson] .lesson-fold .curriculum,
+main[data-lesson] .lesson-fold .curriculum li,
+main[data-lesson] .hero .brief,
+main[data-lesson] .va-repeat-heating-copy {font-size:1.0625rem;line-height:1.7}
+main[data-lesson] .hero .lead {font-size:1.1875rem}
+main[data-lesson] .section.wrap.course-guides,
+main[data-lesson] .va-allinone-gallery .va-allinone-gallery-wrap {width:calc(100% - 16px);max-width:56rem;margin-inline:auto}
+main[data-lesson] .course-guides .guide-grid-single {grid-template-columns:minmax(0,1fr)}
+main[data-lesson] .course-guides:has(.guide-grid-single) {max-width:50rem}
+main[data-lesson] .hero .hero-inner {grid-template-columns:1.2fr 1fr}
+@media(max-width:760px){
+ main[data-lesson] .hero .hero-inner {grid-template-columns:minmax(0,1fr)}
+ main[data-lesson] .hero .lesson-photo {width:calc(100% + 32px);max-width:none;margin-inline:-16px}
+ main[data-lesson] .course-guides .guide-grid,
+ main[data-lesson] .va-allinone-gallery-grid {grid-template-columns:minmax(0,1fr)}
+ main[data-lesson] .course-guides h2,
+ main[data-lesson] .va-allinone-gallery h2 {padding-inline:16px}
+ main[data-lesson] .hero .facts dd {font-size:1.125rem}
+ main[data-lesson] .hero .facts dt {font-size:1rem}
+}
