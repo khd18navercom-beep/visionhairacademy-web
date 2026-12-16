@@ -3,7 +3,31 @@
 <title>살롱컷 | 비전헤어아카데미</title><meta name="description" content="오늘 익힌 커트로, 내일 만날 손님의 일상을 디자인하다">
 <meta property="og:type" content="website"><meta property="og:title" content="살롱컷 | 비전헤어아카데미"><meta property="og:description" content="오늘 익힌 커트로, 내일 만날 손님의 일상을 디자인하다"><meta property="og:image" content="https://visionhairacademy.kr/assets/bob.jpg"><meta property="og:url" content="https://visionhairacademy.kr/salon-cut/">
 <link rel="canonical" href="https://visionhairacademy.kr/salon-cut/"><link rel="stylesheet" href="../style.css?v=lesson5"><meta name="google-site-verification" content="zvNa17H4hP6kxMaUDulYTTCmTJMKhwM4nZPwjr5prA8" />
-</head><body>
+<style>.lesson-links{background:#0d1b25;color:#fafafa;padding:1rem 0 0}
+.lesson-links .va-consult{max-width:780px;container-type:inline-size}
+.lesson-links a{display:flex;align-items:center;text-decoration:none;gap:min(2cqw,1rem);color:inherit}
+.lesson-links a:hover{text-decoration:underline;text-underline-offset:.25em}
+.lesson-links .va-chat{background:#ebce98;color:#0c1b28;font-size:clamp(1rem,4.5cqw,1.25rem);padding:.8rem 5%;border-radius:4px;font-weight:600}
+.lesson-links .va-chat span{margin-left:auto;font-size:1.35em;line-height:1}
+.lesson-links .va-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;margin:1rem 0}
+.lesson-links .va-phones a{border:1px solid #cfdbdf;justify-content:center;border-radius:4px;line-height:1.45;font-weight:550;padding:.78rem 0;font-size:min(4.25cqw,1.1rem)}
+.lesson-links .va-phones small{display:block;font-size:min(3.78cqw,1rem);font-weight:400}
+.lesson-links .va-phones svg{width:min(6cqw,26px)}
+.lesson-links .va-social,.lesson-links .actions{display:flex;align-items:center;justify-content:center;gap:0;margin:0}
+.lesson-links .va-social a{font-size:min(4cqw,1rem);padding:.55rem 4%}
+.lesson-links .va-social a+a:before{content:'';height:1rem;border-left:1px solid #aeb8bd;transform:translateX(-4cqw)}
+.lesson-links .va-social b{border:2px solid;border-radius:5px;font-size:.78rem;line-height:1.3;width:1.28rem;text-align:center}
+.lesson-links .copy-number{color:#becbd2;font-size:.8rem;background:none;border:0;padding:.5rem .75rem}
+.lesson-links .copy-feedback{text-align:center;color:#edce99}
+.lesson-links .copy-feedback:empty{display:none}
+
+main[data-lesson] .contact{background:#0d1b25}
+main[data-lesson] .lesson-links .va-consult{width:min(780px,100% - 32px)}
+.lesson-links .va-phones small{white-space:nowrap}
+.lesson-links .va-social{flex-wrap:wrap}
+.lesson-links .actions{margin-top:.6rem}
+.lesson-links .copy-number[hidden]{display:none}
+</style></head><body>
 <header class="wrap top"><a href="../">비전헤어아카데미</a><nav class="nav" aria-label="주 메뉴"><a href="../#courses">전체 교육과정</a></nav></header>
 <main data-lesson="3"><section class="hero"><div class="wrap hero-inner hero-inner-text"><div><p class="kicker">비전헤어아카데미 교육과정</p><h1>살롱컷</h1><p class="lead">단발부터 숏커트까지, 살롱에서 자주 만나는 여섯 가지 스타일을 연습합니다.</p><dl class="facts"><div><dt>교육 기간</dt><dd>주 1회 · 총 6주</dd></div><div><dt>수강료</dt><dd>60만 원<br><small>2개월 분납 가능</small></dd></div></dl>
 <div class="actions"><a class="button" href="#consult">수강 상담</a><a class="button outline" href="#guide">안내 이미지 보기</a></div><div class="actions" aria-label="교육과정 링크">
@@ -16,8 +40,10 @@
 <section class="section contact" id="consult"><div class="wrap">
 <p class="kicker">수강 상담</p><h2>살롱컷 수강 상담</h2>
 <p>수강에 대해 궁금한 점을 편하게 말씀해 주세요. 수업 방식과 개강 일정을 안내해 드립니다.</p>
-<div class="actions contact-actions"><a class="button" href="tel:0532448147">전화 상담 <span id="call-number">053-244-8147</span><small class="contact-click" aria-hidden="true">클릭</small></a><a class="button outline" href="sms:+821047848147">문자 문의 010-4784-8147<small class="contact-click" aria-hidden="true">클릭</small></a></div>
+</div><div class="lesson-links"><div class="wrap va-consult"><a class="va-chat" href="https://pf.kakao.com/_xaIxaiX" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V21L9 18H18Q22 18 22 14V7Q22 3 18 3H6Q2 3 2 7V14Q2 17 4 18ZM7 10H8M11 10H12M15 10H16"/></svg>카카오톡 1:1 상담 <span aria-hidden="true">→</span></a>
+<div class="va-phones"><a href="tel:0532448147"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L2 6Q3 18 18 22L22 18L16 13L13 16Q9 14 8 11L11 8Z"/></svg><span>전화 상담<small id="call-number">053-244-8147</small></span></a><a href="sms:+821047848147"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V21L9 18H18Q22 18 22 14V7Q22 3 18 3H6Q2 3 2 7V14Q2 17 4 18ZM7 10H8M11 10H12M15 10H16"/></svg><span>문자 상담<small>010-4784-8147</small></span></a></div>
+<div class="va-social"><a href="https://blog.naver.com/khd18"><b aria-hidden="true">N</b> 네이버 블로그</a><a href="https://www.instagram.com/vision_hair_academy/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 2H17Q22 2 22 7V17Q22 22 17 22H7Q2 22 2 17V7Q2 2 7 2ZM16.5 12A4.5 4.5 0 1 1 7.5 12A4.5 4.5 0 1 1 16.5 12M17 6H19"/></svg> 인스타그램</a></div>
 <div class="actions" aria-label="전화번호 전달"><button class="copy-number" type="button" id="share-number" hidden>전화번호 공유</button><button class="copy-number" type="button" id="copy-number" hidden>전화번호 복사</button></div><p id="number-feedback" class="copy-feedback" role="status"></p>
-<div class="actions contact-actions" role="group" aria-label="비전헤어아카데미 소식"><a class="button outline" href="https://blog.naver.com/khd18">네이버 블로그<small class="contact-click" aria-hidden="true">클릭</small></a><a class="button outline" href="https://www.instagram.com/vision_hair_academy/">인스타그램<small class="contact-click" aria-hidden="true">클릭</small></a></div>
+</div></div><div class="wrap">
 <script src="../contact.js" defer></script>
 <address>대구 비전헤어아카데미</address></div></section><section class="wrap section more"><p><a href="../#courses">다른 교육과정 둘러보기</a></p></section></main><footer class="wrap foot">비전헤어아카데미</footer><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a892c21a9197a5',t:'MTc5NzM3MDQ3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a892c21a9197a5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
