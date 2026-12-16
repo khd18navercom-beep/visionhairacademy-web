@@ -596,7 +596,15 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 .va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 4%}
 .va-tile{display:block;text-decoration:none;color:inherit;word-break:keep-all}
 .va-photo{display:block;aspect-ratio:1.02;width:100%;object-fit:cover;background:#e3e3e2 center/cover}
-.va-photo.cut{background-image:url(assets/2027-01-edition/cut-examples.webp);background-size:227.3% 426%}
+.va-photo.cut{position:relative;overflow:hidden;background:linear-gradient(#e1e0e5,#d9d8de)}
+/* Keep the four crops inside their individual photos on the course sheet. */
+.va-photo.cut::before{
+ content:"";position:absolute;left:50%;bottom:var(--offset,0);transform:translateX(-50%);
+ width:var(--crop-width,91.73%);aspect-ratio:139 / var(--crop-height,135);
+ background:url(assets/2027-01-edition/cut-examples.webp) var(--crop-position)/223.02% auto no-repeat;
+ mask-image:linear-gradient(to right,transparent,black 4%,black 96%,transparent),linear-gradient(transparent,black 2%);
+ mask-composite:intersect
+}
 .va-tile h3{font-size:clamp(.99rem,4.3vw,1.32rem);font-weight:550;line-height:1.4;margin:.65rem 0 .45rem;padding-bottom:.48rem;display:flex;justify-content:space-between;gap:.3rem;border-bottom:1px solid #cec9c1}
 .va-tile h3:after{content:"↗";font-weight:400}
 .va-tile:hover h3{text-decoration:underline}
@@ -800,10 +808,10 @@ footer.va-footer{background:#0d1b25;padding:30px 0}
 <button type="button" data-reel-toggle data-reel-paused aria-label="영상 재생" hidden></button></div><figcaption>비전헤어아카데미 수업 현장</figcaption></figure></div></section>
 <div id="courses"><div class="wrap" style="padding-top:1.5rem"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div><section class="wrap section" id="course-list"><h2>전체 교육과정</h2>
 <div class="academy-tabs" role="group" aria-label="교육과정 분류" hidden><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">커트교육</button><button type="button" aria-pressed="false">속성 디자이너</button><button type="button" aria-pressed="false">미용실 창업</button><button type="button" aria-pressed="false">펌교육</button></div>
-<div class="va-grid" id="va-grid"><a class="va-tile" href="#va-course-basic-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 26.35%"></span><h3>뉴 베이직 커트</h3><small>총 6회 · 60만 원</small></a>
-<a class="va-tile" href="#va-course-salon-cut" data-kind="1"><span class="va-photo cut" style="background-position:92.1% 26.35%"></span><h3>살롱컷</h3><small>총 6주 · 60만 원</small></a>
-<a class="va-tile" href="#va-course-mens-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 69.45%"></span><h3>맨즈컷</h3><small>총 6주 · 60만 원</small></a>
-<a class="va-tile" href="#va-course-trend-cut" data-kind="1"><span class="va-photo cut" style="background-position:92.1% 69.45%"></span><h3>트렌드컷</h3><small>총 5주 · 60만 원</small></a>
+<div class="va-grid" id="va-grid"><a class="va-tile" href="#va-course-basic-cut" data-kind="1"><span class="va-photo cut" style="--crop-position:6.14% 25.97%;--crop-width:95.8%;--offset:1.15%"></span><h3>뉴 베이직 커트</h3><small>총 6회 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-salon-cut" data-kind="1"><span class="va-photo cut" style="--crop-position:93.27% 25.97%"></span><h3>살롱컷</h3><small>총 6주 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-mens-cut" data-kind="1"><span class="va-photo cut" style="--crop-position:6.14% 69.63%;--crop-height:130"></span><h3>맨즈컷</h3><small>총 6주 · 60만 원</small></a>
+<a class="va-tile" href="#va-course-trend-cut" data-kind="1"><span class="va-photo cut" style="--crop-position:93.27% 69.63%;--crop-height:130"></span><h3>트렌드컷</h3><small>총 5주 · 60만 원</small></a>
 <a class="va-tile" href="#va-course-salon-startup" data-kind="3"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/17b2d41b74b5bbeee66cca78.jpg"><h3>주부·초보 미용실 창업반</h3><small>자격증 보유 시 4~6개월 · 450만 원<br>학위·면허 준비 1~2년 · 실무 8개월 병행</small></a>
 <a class="va-tile" href="#va-course-all-in-one" data-kind="2"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/hero-user5-plus-perm2-poster.jpg"><h3>비전 올인원 면허·디자이너반</h3><small>학위 · 종합미용사 면허 · 살롱 실무</small></a>
 <a class="va-tile" href="#va-course-designer-master" data-kind="2"><img class="va-photo" alt="" loading="lazy" src="assets/2027-01-edition/5fbf392964c4d9f8525eca14.jpg"><h3>속성 디자이너 4개월 마스터과정</h3><small>4개월 · 390만 원</small></a>
