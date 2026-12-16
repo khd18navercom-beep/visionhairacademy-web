@@ -649,7 +649,7 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 .monthly-news{background:#fcf9f3;color:#102231;padding:clamp(2.2rem,5vw,4rem) 0 0}
 .monthly-news .va-brow{color:#795230;letter-spacing:.13em}
 .monthly-news img{display:block;width:100%;height:auto;aspect-ratio:2.32;object-fit:cover;object-position:50% 55%;margin:1rem 0}
-#december-news{font-size:min(5.08cqw,1.85rem);line-height:1.45;font-weight:550;letter-spacing:-.04em;margin-bottom:.55rem}
+.monthly-news #december-news{color:#102231;font-size:min(5.08cqw,1.85rem);line-height:1.45;font-weight:550;letter-spacing:-.04em;margin-bottom:.55rem}
 .monthly-news p:not(.va-brow){font-size:clamp(.92rem,4cqw,1.1rem);line-height:1.8;word-break:keep-all}
 .monthly-news summary{display:flex;align-items:center;cursor:pointer;list-style:none;min-height:48px;font-weight:500}
 .monthly-news summary::-webkit-details-marker{display:none}
@@ -832,11 +832,13 @@ enableButton("copy-number", copyNumber);
 <div class="va-calendar"></div><a href="#consult">그 외 과정 개강일 문의하기 →</a></details>
 </div></section>
 <script>
+document.addEventListener('DOMContentLoaded',()=>{
 for(const schedule of document.querySelectorAll('.va-course-view .class-schedule')){
  const copy=schedule.cloneNode(true);
  copy.querySelector('h3').textContent=schedule.closest('main').querySelector('h1').textContent;
  document.querySelector('.va-calendar').append(copy);
 }
+});
 </script>
 <section class="section industry-section" aria-labelledby="salon-field"><div class="wrap home-startup salon-field">
 <h2 id="salon-field">이달의 미용계 동향</h2>
