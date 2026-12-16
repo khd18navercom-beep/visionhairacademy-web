@@ -585,6 +585,8 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 #course-list h2{font-size:clamp(1.8rem,7vw,2.9rem);margin:0}
 .academy-tabs{margin:1.2rem 0;border-bottom:1px solid #cdc7bd;max-width:600px}
 #course-list button{border:0;background:transparent;color:inherit;font:inherit;font-size:clamp(.85rem,3.9vw,1.04rem);padding:.72rem .2rem;cursor:pointer}
+#course-list .academy-tabs{overflow-x:auto;gap:.35em}
+#course-list .academy-tabs button{flex:none;white-space:nowrap;padding-inline:.08em;letter-spacing:-.035em;font-size:clamp(.77rem,3.77vw,1.04rem);min-height:44px}
 #course-list button[aria-pressed=true]{border-bottom:2px solid;font-weight:650}
 #course-list [hidden]{display:none}
 .va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 4%}
@@ -619,7 +621,7 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 <video muted playsinline loop preload="none" aria-hidden="true" data-src="assets/2027-01-edition/hero-user5-plus-perm2.mp4"></video>
 <button type="button" data-reel-toggle data-reel-paused aria-label="영상 재생" hidden></button></div><figcaption>비전헤어아카데미 수업 현장</figcaption></figure></div></section>
 <div id="courses"><div class="wrap" style="padding-top:1.5rem"><a class="button va-detail-back" href="#top">← 전 단계로 돌아가기</a></div><section class="wrap section" id="course-list"><h2>전체 교육과정</h2>
-<div class="academy-tabs" role="group" aria-label="교육과정 분류" hidden><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">커트교육</button><button type="button" aria-pressed="false">디자이너</button><button type="button" aria-pressed="false">창업</button><button type="button" aria-pressed="false">펌교육</button></div>
+<div class="academy-tabs" role="group" aria-label="교육과정 분류" hidden><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">커트교육</button><button type="button" aria-pressed="false">속성 디자이너</button><button type="button" aria-pressed="false">미용실 창업</button><button type="button" aria-pressed="false">펌교육</button></div>
 <div class="va-grid" id="va-grid"><a class="va-tile" href="#va-course-basic-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 26.35%"></span><h3>뉴 베이직 커트</h3><small>총 6회 · 60만 원</small></a>
 <a class="va-tile" href="#va-course-salon-cut" data-kind="1"><span class="va-photo cut" style="background-position:92.1% 26.35%"></span><h3>살롱컷</h3><small>총 6주 · 60만 원</small></a>
 <a class="va-tile" href="#va-course-mens-cut" data-kind="1"><span class="va-photo cut" style="background-position:8.1% 69.45%"></span><h3>맨즈컷</h3><small>총 6주 · 60만 원</small></a>
