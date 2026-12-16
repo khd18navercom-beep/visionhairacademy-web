@@ -235,3 +235,7 @@ main[data-lesson] .hero .hero-inner {grid-template-columns:1.2fr 1fr}
  main[data-lesson] .hero .facts dd {font-size:1.125rem}
  main[data-lesson] .hero .facts dt {font-size:1rem}
 }
+
+main[data-lesson] .course-guides .guide-grid,
+main[data-lesson] .va-allinone-gallery-grid {gap:1.5rem}
+main[data-lesson] .course-guides .guide-grid-startup {row-gap:2rem}
