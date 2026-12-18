@@ -414,3 +414,9 @@ body:has(#courses:target, #about:target, .va-course-view:target, .va-course-view
 .vhi-article-nav { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.25rem; }
 .vhi-article-nav a { color: #274b58; font-weight: 700; }
 .vhi-archive-page { padding-block: 1rem 3rem; }
+
+/* VISION HAIR INSIGHT 목록 앵커 이동: 글 제목 위의 분류 줄(02 · 수익관리)이 잘리지 않게 여백을 주고,
+   앵커 대상 제목(h4)에 브라우저 기본 포커스 테두리가 그려지지 않게 한다. */
+.vhi-issue .vhi-entry > h4[id] { scroll-margin-top: 5rem; }
+.vhi-issue .vhi-entry > h4[id]:focus,
+.vhi-issue .vhi-entry > h4[id]:focus-visible { outline: none; }
