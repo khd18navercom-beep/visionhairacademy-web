@@ -228,6 +228,8 @@ main:has(#courses:target, #about:target) .preview-home { display: none; }
 .director-column { border-top: 1px solid #b9cbd4; padding-top: 1.5rem; margin-top: 1.75rem; }
 .director-column .field-question { margin: .7rem 0 1.15rem; color: var(--ink); font-size: clamp(.8925rem,2.465vw,1.105rem); line-height: 1.55; }
 .recommendation-section { background: #faf3e7; padding-top: clamp(2.75rem, 6vw, 4.75rem); }
+.recommendation-section + .recommendation-section { border-top: 1px solid #ddcfb3; padding-top: clamp(2rem, 4.5vw, 3.25rem); }
+.recommendation-section:has(+ .recommendation-section) { padding-bottom: clamp(2rem, 4.5vw, 3.25rem); }
 
 
 .vhi-issue { margin-block: 1.25rem 2.25rem; color: #1e3440; overflow-wrap: anywhere; }

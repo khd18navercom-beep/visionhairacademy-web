@@ -243,6 +243,8 @@ body .startup-emphasis { font-weight: 300; }
 .director-column { border-top: 1px solid #b9cbd4; padding-top: 1.5rem; margin-top: 1.75rem; }
 .director-column .field-question { margin: .7rem 0 1.15rem; color: var(--ink); font-size: clamp(.8925rem,2.465vw,1.105rem); line-height: 1.55; }
 .recommendation-section { background: #faf3e7; padding-top: clamp(2.75rem, 6vw, 4.75rem); }
+.recommendation-section + .recommendation-section { border-top: 1px solid #ddcfb3; padding-top: clamp(2rem, 4.5vw, 3.25rem); }
+.recommendation-section:has(+ .recommendation-section) { padding-bottom: clamp(2rem, 4.5vw, 3.25rem); }
 </style>
 <style id="vhi-styles">
 .vhi-issue { margin-block: 1.25rem 2.25rem; color: #1e3440; overflow-wrap: anywhere; }
@@ -883,6 +885,20 @@ show(0,false);
 </div><img class="about-demo-photo" src="assets/2027-01-edition/director-cut-demonstration.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="비전헤어아카데미 대표원장 강희대 커트 시연"></div>
 <div class="actions"><a class="button" href="#courses">전체 교육과정 자세히 보기</a><a class="button outline" href="#consult">수강 상담</a></div>
 </div></details>
+<section class="section recommendation-section" aria-labelledby="allinone-reason"><div class="wrap home-startup">
+<p class="kicker">이달의 추천 교육 · 비전 올인원 면허·디자이너반</p>
+<h2 id="allinone-reason">강원장이 올인원 면허·디자이너반을 만든 이유</h2>
+<p class="va-section-summary">자격증 따로, 현장 실무 따로 돌아가지 않도록.<br> 종합면허와 진짜 살롱 실무를 한 번에 끝내는 과정을 만들었습니다.</p>
+<p>기존 학원의 자격증 교육은 실제 미용실 현장과 맞지 않는 부분이 너무 많습니다. <strong>빗질, 가위질, 펌 마는 방법까지</strong> 시험용으로 따로 배우고 나면, 정작 자격증을 따고 미용실에 가서도 <strong>처음부터 전부 새로 배워야 하는 일</strong>이 반복됩니다.</p>
+<details class="startup-reason-detail va-section-fold"><summary><span class="section-expand">자세히 보기 →</span><span class="section-collapse">본문 접기 ↑</span></summary>
+<div class="startup-full-content">
+<div class="startup-target-recommendation"><p>시험용 교육 대신, 온라인으로 종합면허 4종을 준비하며 진짜 살롱 기술을 배우고 싶은 분</p><p class="startup-target-more">직장인·비전공자·입문자라도 기초부터 현장 실무까지 한 번에 익혀 디자이너·창업으로 이어가고 싶은 분</p></div>
+<p>비전헤어아카데미에서 5,000명 넘는 디자이너를 가르치며 늘 안타까웠던 점이 바로 이것이었습니다. 시험을 위한 연습에 시간과 비용을 다 쓰고, 정작 손님 앞에 설 수 있는 실전 기술은 비어 있는 경우가 많았기 때문입니다.</p>
+<p>그래서 실기시험에만 매달리는 비효율을 줄이고, 온라인으로 미용사 종합면허(헤어·피부·네일·메이크업) 요건을 갖추면서, 아카데미에서는 <strong>첫날부터 실제 미용실 기준의 빗질·가위질·커트·펌</strong>을 바로 익히도록 이 과정을 만들었습니다. 대구과학대 정규 커트 과목으로 채택된 실전 커리큘럼으로, 면허 준비부터 현장 데뷔까지 한 길로 이어 드리겠습니다.</p>
+<blockquote>시험용 기술이 아니라,<br>내일 미용실에서 바로 쓰는 실력.</blockquote>
+</div></details>
+<div class="actions"><a class="button outline" href="#va-course-all-in-one">비전 올인원 면허·디자이너반 자세히 보기 <small class="contact-click" aria-hidden="true">클릭</small></a><a class="button course-overview-button outline" href="#courses">전체 교육과정 자세히 보기 <small class="contact-click" aria-hidden="true">클릭</small></a></div>
+</div></section>
 <section class="section recommendation-section" aria-labelledby="startup-reason"><div class="wrap home-startup">
 <p class="kicker">이달의 추천 교육 · 주부·초보 미용실 창업반</p>
 <h2 id="startup-reason">강원장이 창업반을 만든 이유</h2>
@@ -1435,7 +1451,7 @@ document.addEventListener('click', event => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const target = document.getElementById(link.hash.slice(1));
   if (target?.classList.contains('va-course-view')) {
-    const back = link.closest('#signature') ? '#signature' : link.closest('#courses') ? '#courses' : '#startup-reason';
+    const back = link.closest('[aria-labelledby="allinone-reason"]') ? '#allinone-reason' : link.closest('#signature') ? '#signature' : link.closest('#courses') ? '#courses' : '#startup-reason';
     target.querySelectorAll('.va-detail-back').forEach(button => { button.href = back; });
   }
   if (target?.id === 'courses' && !link.classList.contains('va-detail-back')) {
