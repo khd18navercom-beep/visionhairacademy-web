@@ -634,7 +634,7 @@ svg.kakao-mark{flex:none;display:block}
 #signature{border-top:1px solid #ccc3b7;padding:clamp(2rem,4vw,3rem) 0 2.6rem;scroll-margin-top:1rem}
 #signature .sig-label{font:400 clamp(.78rem,2vw,1rem) Georgia,serif;letter-spacing:.2em;color:#7c582c;margin:0 0 .5rem}
 #signature h2{font-size:clamp(1.55rem,6.6vw,2.35rem);font-weight:600;margin:0 0 1.4rem}
-.sig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.55rem,3vw,1.6rem)}
+.sig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.55rem,3vw,1.6rem);align-items:stretch}
 .sig-pair article{display:flex;flex-direction:column;color:#102231;background:#f6f1e8;box-shadow:inset 0 0 0 1px #dbd1c2;text-decoration:none}
 .sig-pair article+article{background:#0d1b25;color:#fff;box-shadow:none}
 .sig-pair img{display:block;width:100%;aspect-ratio:1.08;object-fit:cover;object-position:center 38%}
@@ -830,8 +830,8 @@ main[data-lesson="7"] .hero .facts dd small { display: block; margin-top: .1rem;
 .film-cover span::before{content:"";width:clamp(40px,10vw,58px);aspect-ratio:1;border-radius:50%;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230d1b25' d='M6 3v18l15-9z'/%3E%3C/svg%3E") center/46% no-repeat;box-shadow:0 2px 12px #0003}
 .film-cover:hover span::before{background-color:#ebce98}
 .film-cover small{position:absolute;right:6px;bottom:6px;background:#06121ddd;border-radius:4px;font:500 12px/1.5 Arial;padding:0 5px}
-.film-live{overflow:hidden;aspect-ratio:9/16;background:#0b1a24 url("assets/allinone-intro-cover.jpg") center/cover no-repeat}
-@media(max-width:719px){.sig-pair{align-items:start}}
+.film-live{overflow:hidden;aspect-ratio:3/4;background:#0b1a24 url("assets/allinone-intro-cover.jpg") center/cover no-repeat}
+.film-live-startup{background-image:url("assets/startup-intro-cover.jpg")}
 .film-live video{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;aspect-ratio:9/16;object-fit:cover;display:block;pointer-events:none;background:#071118}
 .film-live .film-sound{inset:auto auto 6px 6px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 6px;border-radius:999px;background:#06121ddd;font-size:clamp(11px,2.6vw,13px);line-height:1.5;font-weight:600;color:#fff;text-shadow:none;letter-spacing:0;box-shadow:0 1px 6px #0005}
 .film-live .film-sound::before{content:none}
@@ -885,8 +885,8 @@ html:has(#course-film[open]){overflow:hidden}
 <a class="sig-copy" href="#va-course-all-in-one"><i aria-hidden="true">01</i><h3>비전 올인원<br>미용사 종합면허 + 속성 디자이너반</h3><p>학위와 면허부터<br>살롱 실무까지</p><span>과정 자세히 보기</span></a>
 </article>
 <article>
-<button class="film-cover" type="button" data-film="assets/startup-intro.mp4" data-title="실전 창업반" aria-label="실전 창업반 영상 보기, 47초" aria-haspopup="dialog">
-<img src="assets/2027-01-edition/startup-salon-interior.jpg" width="800" height="784" loading="lazy" alt="비전헤어아카데미 살롱 실습 공간"><span>영상 보기</span><small>0:47</small></button>
+<button class="film-cover film-live film-live-startup" type="button" data-film="assets/startup-intro.mp4" data-title="실전 창업반" aria-label="실전 창업반 소개 영상, 소리 켜고 크게 보기, 47초" aria-haspopup="dialog">
+<video muted autoplay loop playsinline preload="metadata" poster="assets/startup-intro-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/startup-intro.mp4" type="video/mp4"></video><span class="film-sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a6.8 6.8 0 0 1 0 13.4v2.1a8.9 8.9 0 0 0 0-17.6z"/></svg>소리 켜기</span><small>0:47</small></button>
 <a class="sig-copy" href="#va-course-salon-startup"><i aria-hidden="true">02</i><h3>미용실<br>실전 창업반</h3><p>커트와 시술부터<br>매장 운영까지</p><span>과정 자세히 보기</span></a>
 </article>
 </div></section>
@@ -1515,13 +1515,14 @@ document.addEventListener('click', event => {
 (()=>{
  const box=document.getElementById('course-film');
  const player=box.querySelector('video'), chat=box.querySelector('a'), error=box.querySelector('p');
- const inline=document.querySelector('.film-live video');
- const playInline=()=>{if(!inline||box.open)return;inline.muted=true;inline.play().catch(()=>{ /* Poster stays visible on low-power mode. */ })};
+ const inlines=[...document.querySelectorAll('.film-live video')];
+ const shown=new Set();
+ const playInline=v=>{if(!v||box.open)return;v.muted=true;v.play().catch(()=>{ /* Poster stays visible on low-power mode. */ })};
  document.querySelectorAll('.film-cover').forEach(button=>button.onclick=()=>{
    box.querySelector('strong').textContent=button.dataset.title;
    player.setAttribute('aria-label',button.dataset.title+' 소개 영상');
    error.hidden=chat.hidden=true;
-   if(inline)inline.pause();
+   inlines.forEach(v=>v.pause());
    box.showModal();
    player.muted=false;player.volume=1;
    player.src=button.dataset.film;
@@ -1531,9 +1532,10 @@ document.addEventListener('click', event => {
  player.onplay=()=>{chat.hidden=true};
  player.onerror=()=>{if(box.open)error.hidden=chat.hidden=false};
  box.querySelector('button').onclick=()=>box.close();
- box.onclose=()=>{player.pause();player.removeAttribute('src');player.load();playInline()};
- if(inline&&'IntersectionObserver' in window){
-   new IntersectionObserver(entries=>entries.forEach(e=>{if(!box.open){if(e.isIntersecting)playInline();else inline.pause()}}),{rootMargin:'120px 0px'}).observe(inline);
+ box.onclose=()=>{player.pause();player.removeAttribute('src');player.load();inlines.forEach(v=>{if(shown.has(v)||!('IntersectionObserver' in window))playInline(v);else v.pause()})};
+ if(inlines.length&&'IntersectionObserver' in window){
+   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)shown.add(e.target);else shown.delete(e.target);if(!box.open){if(e.isIntersecting)playInline(e.target);else e.target.pause()}}),{rootMargin:'120px 0px'});
+   inlines.forEach(v=>io.observe(v));
  }
 })();
 </script></body></html>
