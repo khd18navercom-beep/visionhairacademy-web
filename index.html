@@ -838,17 +838,23 @@ main[data-lesson="7"] .hero .facts dd small { display: block; margin-top: .1rem;
 .film-live .film-sound svg{flex:none;width:1.15em;height:1.15em;fill:#ebce98}
 .film-live:hover .film-sound{background:#8a5f2d}
 @media(min-width:720px){.film-live{aspect-ratio:1.65}}
-#course-film{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);margin:0;border:0;background:#071118;color:white}
+#course-film{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:#071118;color:white}
 #course-film[open]{display:flex;flex-direction:column;align-items:center}
 html:has(#course-film[open]){overflow:hidden}
-#course-film div{width:min(100%,560px);display:flex;align-items:center;justify-content:space-between;padding-left:16px}
-#course-film button{background:none;color:white;border:0;font-size:30px;width:52px;height:48px;cursor:pointer}
-#course-film video{flex:1;min-height:0;width:100%;object-fit:contain;background:black}
+#course-film .film-bar{flex:none;width:min(100%,560px);display:flex;align-items:center;padding:calc(max(16px,env(safe-area-inset-top)) + 56px) 16px 4px;box-sizing:border-box}
+#course-film .film-bar strong{flex:1;min-width:0;font-size:1rem;line-height:1.4;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#course-film .film-close{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-width:48px;min-height:48px;padding:0 18px;border:2px solid #fff;border-radius:999px;background:#fff;color:#071118;font-family:inherit;font-size:1rem;font-weight:800;line-height:1;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.55);position:relative;z-index:30}
+#course-film .film-close:hover{background:#E8C987;border-color:#E8C987}
+#course-film .film-close:focus-visible{outline:3px solid #E8C987;outline-offset:2px}
+#course-film .film-close-top{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+#course-film video{flex:1;min-height:0;width:auto;max-width:100%;max-height:100%;object-fit:contain;background:black}
 #course-film a{display:block;width:min(92%,440px);text-align:center;margin:10px auto;padding:12px;background:#fee500;color:#231915;border-radius:6px;font-weight:700;text-decoration:none}
+#course-film .film-bottom{flex:none;width:100%;display:flex;justify-content:center;padding:10px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;background:#071118}
+#course-film .film-close-bottom{width:min(100%,440px);min-height:54px;font-size:1.06rem}
 #course-film [hidden]{display:none}
 </style>
 <style id="va-stepstart-3step">
-/* 부담 없는 3단계 시작 — 무료 참관(0원) → 베이직 단과(60만 원) → 창업반·올인원 전환 시 기납부 60만 원 차감 */
+/* 부담 없는 3단계 시작 — 무료 참관(0원) → 베이직 단과(60만 원) → 창업반·올인원 전환 시 이미 내신 60만 원 그대로 차감 */
 .va-stepstart { background: #faf3e7; border-top: 1px solid #ddcfb3; padding-block: clamp(2rem, 4.5vw, 3.6rem); }
 main[data-lesson] .va-stepstart { background: transparent; border-top: 0; padding-block: 2.4rem; }
 .va-stepstart .va-stepstart-wrap { max-width: 52rem; }
@@ -864,6 +870,15 @@ main[data-lesson] .va-stepstart { background: transparent; border-top: 0; paddin
 .va-stepstart .va-stepstart-note { margin: 1rem 0 0; padding-top: .8rem; border-top: 1px solid rgba(201,169,110,.3); color: #cfdbe2; font-size: .86rem; line-height: 1.65; }
 .va-stepstart .va-stepstart-action { display: inline-flex; gap: .3em; margin-top: .85rem; color: #E8C987; font-size: .93rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 .va-stepstart .va-stepstart-action:focus-visible { outline-color: #E8C987; }
+/* 대표 교육과정 바로 아래에서 3단계 안내로 이어 주는 요약 배너 */
+.va-stepstart-teaser { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin-top: clamp(.9rem, 3vw, 1.4rem); padding: .9rem 1rem; background: #112236; color: #eef2f4; border: 1px solid rgba(201,169,110,.55); border-radius: .5rem; text-decoration: none; word-break: keep-all; }
+.va-stepstart-teaser .va-stepstart-teaser-kicker { flex: 1 0 100%; margin: 0; color: #E8C987; font-size: .78rem; font-weight: 700; letter-spacing: .08em; line-height: 1.5; }
+.va-stepstart-teaser strong { flex: 1 1 100%; color: #fff; font-size: clamp(.98rem, 3.2vw, 1.1rem); font-weight: 700; line-height: 1.45; letter-spacing: -.02em; }
+.va-stepstart-teaser .va-stepstart-teaser-flow { flex: 1 1 100%; margin: 0; color: #cfdbe2; font-size: .88rem; line-height: 1.6; }
+.va-stepstart-teaser .va-stepstart-teaser-flow b { color: #E8C987; font-weight: 700; }
+.va-stepstart-teaser .va-stepstart-teaser-more { flex: 1 0 100%; color: #E8C987; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.va-stepstart-teaser:hover { border-color: #E8C987; }
+.va-stepstart-teaser:focus-visible { outline: 2px solid #E8C987; outline-offset: 2px; }
 @media (max-width: 380px) {
   .va-stepstart .va-stepstart-steps li { grid-template-columns: minmax(0,1fr); gap: .45rem; }
   .va-stepstart .va-stepstart-badge { justify-self: start; padding: .16rem .5rem; }
@@ -911,7 +926,14 @@ main[data-lesson] .va-stepstart { background: transparent; border-top: 0; paddin
 <video muted autoplay loop playsinline preload="metadata" poster="assets/startup-intro-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/startup-intro.mp4" type="video/mp4"></video><span class="film-sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a6.8 6.8 0 0 1 0 13.4v2.1a8.9 8.9 0 0 0 0-17.6z"/></svg>소리 켜기</span><small>0:47</small></button>
 <a class="sig-copy" href="#va-course-salon-startup"><i aria-hidden="true">02</i><h3>미용실<br>실전 창업반</h3><p>커트와 시술부터<br>매장 운영까지</p><span>과정 자세히 보기</span></a>
 </article>
-</div></section>
+</div>
+<a class="va-stepstart-teaser" href="#va-stepstart" aria-label="부담 없는 3단계 시작 안내로 바로 가기">
+<p class="va-stepstart-teaser-kicker">부담 없는 3단계 시작</p>
+<strong>한 번에 시작하기 망설여지시죠?</strong>
+<p class="va-stepstart-teaser-flow"><b>1단계</b> 무료 참관 0원 → <b>2단계</b> 베이직 단과 60만 원 → <b>3단계</b> 창업반·올인원으로 이어가실 땐 이미 내신 60만 원 그대로 차감</p>
+<span class="va-stepstart-teaser-more">3단계 안내 자세히 보기 →</span>
+</a>
+</section>
 <div class="course-dock"><a href="https://pf.kakao.com/_xaIxaiX"><svg class="kakao-mark" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="6.4" fill="#FEE500"/><ellipse cx="14" cy="13.2" rx="10.9" ry="8.5" fill="#3B1E1E"/><path d="M8.4 19 7.25 24.2Q7.15 24.7 7.8 24.4L13.3 20.6Z" fill="#3B1E1E"/><path d="M6.4 11.2h3M7.9 11.2v4.2M9.95 15.4l1.55-4.2 1.55 4.2M10.45 14.1h2.1M14.6 11.2v4.2h2.45M18.65 11.2v4.2M21.55 11.2l-2.9 2.9M19.7 13.05l2 2.35" fill="none" stroke="#FEE500" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round"/></svg>카카오톡 상담</a><a href="#consult">무료 참관 신청</a></div>
 <script>
 (()=>{
@@ -991,9 +1013,9 @@ show(0,false);
 <ol class="va-stepstart-steps">
 <li><span class="va-stepstart-badge">1단계</span><div class="va-stepstart-body"><h3>수업 현장 무료 참관 <span class="va-stepstart-price">0원</span></h3><p>실제 수업 분위기 먼저 확인</p></div></li>
 <li><span class="va-stepstart-badge">2단계</span><div class="va-stepstart-body"><h3>베이직 단과 먼저 시작 <span class="va-stepstart-price">60만 원</span></h3><p>기본기부터 직접 경험</p></div></li>
-<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">기납부 60만 원 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
+<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">이미 내신 60만 원 그대로 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
 </ol>
-<p class="va-stepstart-note">베이직 단과(뉴 베이직 커트)를 먼저 수강하신 뒤 창업반·올인원으로 전환하시면, 이미 납부하신 60만 원을 수강료에서 차감해 드립니다.</p>
+<p class="va-stepstart-note">창업반·올인원으로 이어가실 땐 이미 내신 60만 원을 그대로 차감해 드립니다!</p>
 <a class="va-stepstart-action" href="#consult">무료 참관 신청 <span aria-hidden="true">→</span></a>
 </div></div></section>
 <section id="consult" aria-labelledby="consult-heading"><div class="wrap va-consult">
@@ -1134,9 +1156,9 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#vhi-'))a
 <ol class="va-stepstart-steps">
 <li><span class="va-stepstart-badge">1단계</span><div class="va-stepstart-body"><h3>수업 현장 무료 참관 <span class="va-stepstart-price">0원</span></h3><p>실제 수업 분위기 먼저 확인</p></div></li>
 <li><span class="va-stepstart-badge">2단계</span><div class="va-stepstart-body"><h3>베이직 단과 먼저 시작 <span class="va-stepstart-price">60만 원</span></h3><p>기본기부터 직접 경험</p></div></li>
-<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">기납부 60만 원 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
+<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">이미 내신 60만 원 그대로 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
 </ol>
-<p class="va-stepstart-note">베이직 단과(뉴 베이직 커트)를 먼저 수강하신 뒤 창업반·올인원으로 전환하시면, 이미 납부하신 60만 원을 수강료에서 차감해 드립니다.</p>
+<p class="va-stepstart-note">창업반·올인원으로 이어가실 땐 이미 내신 60만 원을 그대로 차감해 드립니다!</p>
 <a class="va-stepstart-action" href="#va-course-salon-startup-consult">무료 참관 신청 <span aria-hidden="true">→</span></a>
 </div></section>
 <section class="wrap section va-study"><h2>나에게 맞는 대학 과정</h2><div class="study-item"><b>01</b><div><h3>대구과학대학교 · 2년</h3><p>전문학사 학위 과정</p></div></div><div class="study-item"><b>02</b><div><h3>사이버대학 · 1년</h3><p>전문대 이상 졸업자</p></div></div><div class="study-item"><b>03</b><div><h3>사이버대학 · 1년 6개월~2년</h3><p>고등학교 졸업자</p></div></div><p>사이버대학 평생교육원의 미용학 과정은 <strong>미용 전문학사 학위 취득이 가능한 학점은행제 과정</strong>입니다.</p><div class="study-benefits"><h3>학비 지원 및 장학 혜택</h3><ul><li><span aria-hidden="true">✓</span> 사이버대학 평생교육이용권 사용 가능</li><li><span aria-hidden="true">✓</span> 대상자 연간 35만 원 교육비 지원</li><li><span aria-hidden="true">✓</span> 대학 장학제도 운영</li><li><span aria-hidden="true">✓</span> 자격시험 합격 등 조건 충족 시 한 학기 단축 가능</li></ul></div><h3>자격증과 학위, 무엇이 다를까요?</h3><p class="study-cost">미용사 국가자격증</p><p>자격증을 취득하면 해당 분야의 면허를 받을 수 있습니다. 자격증만으로는 학위가 나오지 않습니다.</p><p class="study-cost">대학·학점은행제 미용 전공</p><p>대학이나 학점은행제에서 미용을 전공하고 학위 요건을 충족하면 <strong>미용 전문학사 학위</strong>를 받을 수 있습니다.</p><p>학위 취득 후에는 별도의 국가기술자격시험 없이 <strong>미용사(종합) 면허</strong>를 받을 수 있습니다.</p><p>헤어 · 피부 · 네일 · 메이크업</p><p class="study-cost">대학 등록금 별도</p><details class="lesson-fold"><summary>학위 및 장학 안내</summary><p><strong>대구과학대학교</strong><br>미용 관련 학과를 졸업하면 전문학사 학위를 받습니다.</p><p><strong>사이버대학 평생교육원</strong><br>고등학교 졸업자는 미용 전문학사 과정으로, 전문대 이상 졸업자는 미용 타전공 전문학사 과정으로 학위를 준비합니다.</p><p><strong>한 학기 단축과 장학제도</strong><br>대학이 인정하는 자격시험에 합격하고 학점·졸업 요건을 충족하면 한 학기를 단축할 수 있습니다. 장학금 신청 기준은 상담 시 안내합니다.</p></details></section>
@@ -1265,9 +1287,9 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#vhi-'))a
 <ol class="va-stepstart-steps">
 <li><span class="va-stepstart-badge">1단계</span><div class="va-stepstart-body"><h3>수업 현장 무료 참관 <span class="va-stepstart-price">0원</span></h3><p>실제 수업 분위기 먼저 확인</p></div></li>
 <li><span class="va-stepstart-badge">2단계</span><div class="va-stepstart-body"><h3>베이직 단과 먼저 시작 <span class="va-stepstart-price">60만 원</span></h3><p>기본기부터 직접 경험</p></div></li>
-<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">기납부 60만 원 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
+<li><span class="va-stepstart-badge">3단계</span><div class="va-stepstart-body"><h3>창업반·올인원 전환 <span class="va-stepstart-price">이미 내신 60만 원 그대로 차감</span></h3><p>만족하시면 차액만 결제</p></div></li>
 </ol>
-<p class="va-stepstart-note">베이직 단과(뉴 베이직 커트)를 먼저 수강하신 뒤 창업반·올인원으로 전환하시면, 이미 납부하신 60만 원을 수강료에서 차감해 드립니다.</p>
+<p class="va-stepstart-note">창업반·올인원으로 이어가실 땐 이미 내신 60만 원을 그대로 차감해 드립니다!</p>
 <a class="va-stepstart-action" href="#va-course-all-in-one-consult">무료 참관 신청 <span aria-hidden="true">→</span></a>
 </div></section>
 <section class="wrap section goals" id="va-allinone-part3"><h2>하나의 과정, 네 가지 목표</h2><div class="study-item"><b>01</b><h3>대학 졸업과 학위 취득</h3></div><div class="study-item"><b>02</b><h3>종합미용사 면허 취득</h3></div><div class="study-item"><b>03</b><h3>커트·펌·컬러 실습</h3></div><div class="study-item"><b>04</b><h3>취업과 창업 준비</h3></div><details class="lesson-fold"><summary>실무교육 자세히 보기</summary><p>베이직 커트, 살롱컷, 맨즈컷과 트렌드컷을 익히고 일반펌, 열펌, 컬러와 스타일링을 실습합니다.</p><p>실제 모델에게 시술하고 강희대 원장에게 1:1 피드백을 받습니다.</p></details></section><section class="wrap section va-study"><h2>나에게 맞는 대학 과정</h2><div class="study-item"><b>01</b><div><h3>대구과학대학교 · 2년</h3><p>전문학사 학위 과정</p></div></div><div class="study-item"><b>02</b><div><h3>사이버대학 · 1년</h3><p>전문대 이상 졸업자</p></div></div><div class="study-item"><b>03</b><div><h3>사이버대학 · 1년 6개월~2년</h3><p>고등학교 졸업자</p></div></div><p>사이버대학 평생교육원의 미용학 과정은 <strong>미용 전문학사 학위 취득이 가능한 학점은행제 과정</strong>입니다.</p><div class="study-benefits"><h3>학비 지원 및 장학 혜택</h3><ul><li><span aria-hidden="true">✓</span> 사이버대학 평생교육이용권 사용 가능</li><li><span aria-hidden="true">✓</span> 대상자 연간 35만 원 교육비 지원</li><li><span aria-hidden="true">✓</span> 대학 장학제도 운영</li><li><span aria-hidden="true">✓</span> 자격시험 합격 등 조건 충족 시 한 학기 단축 가능</li></ul></div><h3>자격증과 학위, 무엇이 다를까요?</h3><p class="study-cost">미용사 국가자격증</p><p>자격증을 취득하면 해당 분야의 면허를 받을 수 있습니다. 자격증만으로는 학위가 나오지 않습니다.</p><p class="study-cost">대학·학점은행제 미용 전공</p><p>대학이나 학점은행제에서 미용을 전공하고 학위 요건을 충족하면 <strong>미용 전문학사 학위</strong>를 받을 수 있습니다.</p><p>학위 취득 후에는 별도의 국가기술자격시험 없이 <strong>미용사(종합) 면허</strong>를 받을 수 있습니다.</p><p>헤어 · 피부 · 네일 · 메이크업</p><p class="study-cost">대학 등록금 별도</p><details class="lesson-fold"><summary>학위 및 장학 안내</summary><p><strong>대구과학대학교</strong><br>미용 관련 학과를 졸업하면 전문학사 학위를 받습니다.</p><p><strong>사이버대학 평생교육원</strong><br>고등학교 졸업자는 미용 전문학사 과정으로, 전문대 이상 졸업자는 미용 타전공 전문학사 과정으로 학위를 준비합니다.</p><p><strong>한 학기 단축과 장학제도</strong><br>대학이 인정하는 자격시험에 합격하고 학점·졸업 요건을 충족하면 한 학기를 단축할 수 있습니다. 장학금 신청 기준은 상담 시 안내합니다.</p></details></section>
@@ -1562,33 +1584,56 @@ document.addEventListener('click', event => {
   }
 });
 </script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a892bdaa7c6192',t:'MTc5NzM3MDQ3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a892bdaa7c6192',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><dialog id="course-film" aria-labelledby="film-name">
-<div><strong id="film-name"></strong><button type="button" aria-label="영상 닫기" autofocus>×</button></div>
+<div class="film-bar"><strong id="film-name"></strong></div>
+<button type="button" class="film-close film-close-top" aria-label="영상 닫기" autofocus>✕ 닫기</button>
 <video controls playsinline preload="none"></video>
 <p role="status" hidden>영상을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
 <a hidden href="https://pf.kakao.com/_xaIxaiX" target="_blank" rel="noopener">카카오톡 무료 상담</a>
+<div class="film-bottom"><button type="button" class="film-close film-close-bottom" aria-label="영상 닫기">✕ 닫기</button></div>
 </dialog>
 <script>
 (()=>{
  const box=document.getElementById('course-film');
+ if(!box)return;
  const player=box.querySelector('video'), chat=box.querySelector('a'), error=box.querySelector('p');
+ const closeButtons=[...box.querySelectorAll('.film-close')];
  const inlines=[...document.querySelectorAll('.film-live video')];
  const shown=new Set();
+ let pushed=false;
  const playInline=v=>{if(!v||box.open)return;v.muted=true;v.play().catch(()=>{ /* Poster stays visible on low-power mode. */ })};
+ const closeFilm=()=>{if(box.open)box.close()};
+ const stopPlayer=()=>{try{player.pause()}catch(e){}player.muted=true;player.removeAttribute('src');try{player.load()}catch(e){}};
  document.querySelectorAll('.film-cover').forEach(button=>button.onclick=()=>{
    box.querySelector('strong').textContent=button.dataset.title;
    player.setAttribute('aria-label',button.dataset.title+' 소개 영상');
    error.hidden=chat.hidden=true;
    inlines.forEach(v=>v.pause());
    box.showModal();
+   if(!pushed){try{history.pushState({courseFilm:true},'');pushed=true}catch(e){}}
    player.muted=false;player.volume=1;
+   const poster=button.querySelector('video')?.getAttribute('poster');
+   if(poster)player.poster=poster;
    player.src=button.dataset.film;
    player.play().catch(()=>{ /* Native controls remain available. */ });
  });
  player.onended=()=>{chat.hidden=false};
  player.onplay=()=>{chat.hidden=true};
  player.onerror=()=>{if(box.open)error.hidden=chat.hidden=false};
- box.querySelector('button').onclick=()=>box.close();
- box.onclose=()=>{player.pause();player.removeAttribute('src');player.load();inlines.forEach(v=>{if(shown.has(v)||!('IntersectionObserver' in window))playInline(v);else v.pause()})};
+ closeButtons.forEach(b=>b.onclick=closeFilm);
+ /* 어두운 바깥 영역·상하단 여백을 탭해도 닫기 */
+ box.addEventListener('click',e=>{
+   const t=e.target;
+   if(t===box||t.classList.contains('film-bar')||t.classList.contains('film-bottom'))closeFilm();
+ });
+ /* Escape 키 */
+ box.addEventListener('cancel',e=>{e.preventDefault();closeFilm()});
+ /* 모바일 뒤로가기 */
+ window.addEventListener('popstate',()=>{if(box.open){pushed=false;box.close()}});
+ box.addEventListener('close',()=>{
+   stopPlayer();
+   if(pushed){pushed=false;try{history.back()}catch(e){}}
+   inlines.forEach(v=>{if(shown.has(v)||!('IntersectionObserver' in window))playInline(v);else v.pause()});
+ });
  if(inlines.length&&'IntersectionObserver' in window){
    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)shown.add(e.target);else shown.delete(e.target);if(!box.open){if(e.isIntersecting)playInline(e.target);else e.target.pause()}}),{rootMargin:'120px 0px'});
    inlines.forEach(v=>io.observe(v));
