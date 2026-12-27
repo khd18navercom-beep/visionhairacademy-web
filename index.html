@@ -901,13 +901,14 @@ main[data-lesson] .paths p.va-installment-note strong { display: inline; margin-
 <style id="va-bob-reel-preview">
 /* 보브 스타일 릴스 — 메인 히어로 미리보기 (2026-12-28, 발행 전) */
 .hero-reels { display: flex; flex-direction: column; }
-.hero-reels .bob-reel { margin: 0; width: 100vw; margin-inline: calc(50% - 50vw); background: #F9FAF4; padding-block: 0; }
-.hero-reels .bob-reel video { display: block; width: 100%; height: auto; max-height: 430px; margin-inline: auto; object-fit: contain; background: #F9FAF4; }
+.hero-reels .bob-reel { margin: 0; width: 100vw; margin-inline: calc(50% - 50vw); background: #F9FAF4; padding-block: 0; overflow: hidden; }
+.hero-reels .bob-reel video { display: block; width: 100%; height: auto; max-height: 465px; margin-inline: auto; object-fit: contain; background: #F9FAF4; transform: scale(1.13); transform-origin: center 50%; }
 .hero-reels .bob-reel-line { margin: 0; width: 100vw; margin-inline: calc(50% - 50vw); padding: .72rem 1rem; background: #112236; border-top: 1px solid rgba(232,201,135,.6); border-bottom: 1px solid rgba(232,201,135,.35); color: #f1f5f6; font-size: clamp(.85rem, 3.65vw, 1rem); font-weight: 600; line-height: 1.6; text-align: center; word-break: keep-all; }
 .hero-reels .bob-reel-line strong { color: #E8C987; font-weight: 800; }
 @media (min-width: 820px) {
   .hero-reels { display: grid; grid-template-columns: 3fr 4fr; column-gap: .6rem; row-gap: .55rem; align-items: start; }
   .preview-home > .hero .hero-reels .bob-reel { grid-column: 1; grid-row: 1; width: 100%; margin: 0; border-radius: .35rem; overflow: hidden; }
+  .preview-home > .hero .hero-reels .bob-reel video { transform: none; max-height: none; }
   .preview-home > .hero .hero-reels .home-reel { grid-column: 2; grid-row: 1; width: 100%; max-width: none; margin: 0; justify-self: stretch; }
   .preview-home > .hero .hero-reels .bob-reel-line { grid-column: 1 / -1; grid-row: 2; width: auto; margin: 0; border: 1px solid rgba(232,201,135,.55); border-radius: .35rem; }
 }
