@@ -171,6 +171,7 @@ main[data-lesson] .wrap{width:min(64rem,100% - 48px)}
 main[data-lesson] .hero{background:#122638;color:white}
 main[data-lesson] .hero .hero-inner{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;padding-block:2.6rem;align-items:center}
 main[data-lesson] .hero .lesson-photo{width:100%;aspect-ratio:1.15;object-fit:cover;object-position:50% 46%;border-radius:5px}
+main[data-lesson] .hero .lesson-photo.cut-model{object-position:var(--cut-pos,50% 46%)}
 main[data-lesson] .hero h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;text-wrap:balance}
 main[data-lesson] .hero .lead{font-size:1.13rem;line-height:1.55;font-weight:650;color:#f0d29e;margin:1rem 0}
 main[data-lesson] .brief{margin:.8rem 0;color:#e1e8ee}
@@ -198,6 +199,7 @@ main[data-lesson] .class-schedule{margin-top:1.5rem}
 @media(max-width:760px){
 main[data-lesson] .hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-block:2rem}
 main[data-lesson] .hero .lesson-photo{aspect-ratio:1.85}
+main[data-lesson] .hero .lesson-photo.cut-model{aspect-ratio:1.15;object-position:var(--cut-pos,50% 46%)}
 main[data-lesson] .hero .facts{display:grid;grid-template-columns:1fr;gap:.7rem}
 main[data-lesson] .facts div{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
 main[data-lesson] .facts dd{font-size:1.05rem;margin:0}
